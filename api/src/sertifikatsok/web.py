@@ -165,12 +165,7 @@ async def revocation_endpoint(request: Request) -> Response:
     if request.headers.get("Content-Type") != "application/pkix-cert":
         raise ClientError("Unsupported content type")
 
-    cert = b""
-    async for chunk in request.stream():
-        cert += chunk
-        if len(cert) > 5000:
-            raise ClientError("Body too big")
-
+    cert = await request.body()
     with audit_logger:
         revocation_info, thumbprint = await get_revocation_info(
             cert,
@@ -240,4 +235,5 @@ def make_app(config: AppConfig) -> Starlette:
             CouldNotContactCaError: handle_could_not_contact_ca_error,
             Exception: handle_exception,
         },
+        max_body_size=5000,
     )
