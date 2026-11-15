@@ -69,6 +69,11 @@ def qualified_certificate(
         val.cert.cert.fingerprint(hashes.SHA1()),
         "hex",
     ).decode("ascii")
+    info["fingerprint_sha256"] = codecs.encode(
+        val.cert.cert.fingerprint(hashes.SHA256()),
+        "hex",
+    ).decode("ascii")
+
     info["Emne"] = val.print_subject(full=True)
     info["Utsteder"] = val.issuer
     info["Gyldig fra"] = get_datetime_as_norway_timezone_str(val.cert.not_valid_before)

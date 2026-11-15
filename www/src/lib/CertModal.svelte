@@ -117,6 +117,10 @@
                     <td><b>Avtrykk (SHA-1)</b></td>
                     <td>{cert.info["Avtrykk (SHA-1)"]}</td>
                 </tr>
+                <tr>
+                    <td><b>Avtrykk (SHA-256)</b></td>
+                    <td>{cert.info["fingerprint_sha256"]}</td>
+                </tr>
             </tbody>
         </table>
         <br />

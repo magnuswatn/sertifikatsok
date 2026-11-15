@@ -83,7 +83,12 @@ def _validate_individual_certs_is_searchable(
     # it should be searchable by thumbprint
     for cert_set in cert_sets:
         for cert in cert_set["certificates"]:
-            for attr in ["Avtrykk (SHA-1)", "Serienummer (hex)", "Serienummer (int)"]:
+            for attr in [
+                "Avtrykk (SHA-1)",
+                "fingerprint_sha256",
+                "Serienummer (hex)",
+                "Serienummer (int)",
+            ]:
                 val = cert["info"][attr]
                 resp = client.search(env, typ, query=val)
                 assert not resp["errors"]
