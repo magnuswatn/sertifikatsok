@@ -17,6 +17,7 @@ members = [
     "sertifikatsok",
     "testserver",
 ]
+build-constraints = [{ name = "maturin", specifier = "==1.16.0", hashes = ["sha256:131fcc17ddb3ccc48aa183d2172ebf994c322b858e1b9694fb8744d783df66f6", "sha256:e285ec9eb10243d45d10417178cb2eb76e0cbb184d0aa4378b503489fa12ee78", "sha256:837db2f4d93d4899c3ac393fb3cc9eebf35b6002336e5d574f4a4fb6c49fe283"] }]
 
 [manifest.dependency-groups]
 dev = [
