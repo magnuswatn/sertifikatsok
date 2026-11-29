@@ -9,8 +9,6 @@ DB_DIR="$(readlink -f "$DIR/../api/database")"
 CONTAINER_NAME="sertifikatsok-api"
 CONTAINER_BACKUP_NAME="sertifikatsok-api-bak"
 
-WWW_DIR=/var/www/sertifikatsok
-
 cd "$DIR/../api"
 
 head="$(git rev-parse --short HEAD)"
@@ -35,7 +33,6 @@ docker run -d \
   --restart always \
   -v "${CRL_DIR}:/var/crls" \
   -v "${DB_DIR}:/var/database" \
-  -v "${WWW_DIR}:/tmp/wwwcopy" \
   -v "/var/log/caddy/:/logs" \
   -p 127.0.0.1:7001:7001 \
   --env 'APP_LOG_FILES=/logs/sertifikatsok_{}.log' \
