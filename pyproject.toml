@@ -20,6 +20,8 @@ exclude-newer = "P14D"
 # We trust the cryptography people + the astral people.
 exclude-newer-package = { cryptography = false, pyopenssl = false, ruff = false }
 
+no-build = true
+
 require-build-hashes = true
 build-constraint-dependencies = [
     { requirement = "maturin==1.16.0", hashes = [
