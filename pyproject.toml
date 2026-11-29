@@ -24,6 +24,9 @@ exclude-newer-package = { cryptography = false, pyopenssl = false, ruff = false 
 asyncio_mode = "auto"
 markers = ["apitest: api tests to be run in the docker compose stack"]
 
+[tool.ruff]
+target-version = "py315"
+
 [tool.ruff.lint.per-file-ignores]
 # Twisted...
 "testserver/src/testserver/**" = ["N802", "N815"]

@@ -369,7 +369,7 @@ class CertRetriever:
             if path.is_file() and path.suffix in (".crt", ".pem"):
                 try:
                     cls._load_certificate(path, certs)
-                except (OSError, ValueError):
+                except OSError, ValueError:
                     logger.exception(
                         "Could not load '%s' as a trusted certificate", path
                     )

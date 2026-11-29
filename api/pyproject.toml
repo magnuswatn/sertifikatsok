@@ -2,7 +2,7 @@
 name = "sertifikatsok"
 version = "0.1.0"
 description = "The api"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "cryptography>=50.0.0",
     "attrs>=21.3.0",
