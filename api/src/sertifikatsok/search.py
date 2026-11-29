@@ -325,7 +325,7 @@ class LdapSearchParams:
             # strip leading /
             unquote(parsed_url.path[1:]),
             pre_allowed_ldap_server.ca,
-            [],
+            (),
         )
 
         parsed_query = parsed_url.query.split("?")

@@ -690,7 +690,7 @@ def test_should_auto_detect_thumbprint(thumbprint: str, database: Database) -> N
                     "ldap.buypass.no",
                     "dc=MagnusCA,dc=watn,dc=no",
                     CertificateAuthority.BUYPASS,
-                    [],
+                    (),
                 ),
             )
         ],

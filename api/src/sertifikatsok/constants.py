@@ -46,63 +46,65 @@ RFC_3986_UNRESERVED_CHARS = string.ascii_letters + string.digits + "-._~~"
 #
 #      It is a comma character ',' that occurs inside an <exvalue>.
 ALLOWED_LDAP_URL_CHARS = "".join(
-    [
-        char
-        for char in RFC_3986_RESERVED_CHARS + RFC_3986_UNRESERVED_CHARS
-        if char != "?"
-    ]
+    char for char in RFC_3986_RESERVED_CHARS + RFC_3986_UNRESERVED_CHARS if char != "?"
 )
 
 
-SUBJECT_FIELDS = {
-    NameOID.COMMON_NAME: "CN",
-    NameOID.SERIAL_NUMBER: "serialNumber",
-    NameOID.COUNTRY_NAME: "C",
-    NameOID.LOCALITY_NAME: "L",
-    NameOID.STATE_OR_PROVINCE_NAME: "ST",
-    NameOID.ORGANIZATION_NAME: "O",
-    NameOID.SURNAME: "SN",
-    NameOID.GIVEN_NAME: "GN",
-    NameOID.ORGANIZATIONAL_UNIT_NAME: "OU",
-    NameOID.EMAIL_ADDRESS: "email",
-    NameOID.ORGANIZATION_IDENTIFIER: "organizationIdentifier",
-}
+SUBJECT_FIELDS = frozendict(
+    {
+        NameOID.COMMON_NAME: "CN",
+        NameOID.SERIAL_NUMBER: "serialNumber",
+        NameOID.COUNTRY_NAME: "C",
+        NameOID.LOCALITY_NAME: "L",
+        NameOID.STATE_OR_PROVINCE_NAME: "ST",
+        NameOID.ORGANIZATION_NAME: "O",
+        NameOID.SURNAME: "SN",
+        NameOID.GIVEN_NAME: "GN",
+        NameOID.ORGANIZATIONAL_UNIT_NAME: "OU",
+        NameOID.EMAIL_ADDRESS: "email",
+        NameOID.ORGANIZATION_IDENTIFIER: "organizationIdentifier",
+    }
+)
 
 # This is the reverse of the one above, only with
 # capital letters, plus nogo attåt (some added variants)
-STR_TO_SUBJECT_FIELDS = {
-    # From rfc4514
-    "CN": NameOID.COMMON_NAME,
-    "L": NameOID.LOCALITY_NAME,
-    "ST": NameOID.STATE_OR_PROVINCE_NAME,
-    "O": NameOID.ORGANIZATION_NAME,
-    "OU": NameOID.ORGANIZATIONAL_UNIT_NAME,
-    "C": NameOID.COUNTRY_NAME,
-    "STREET": NameOID.STREET_ADDRESS,
-    "DC": NameOID.DOMAIN_COMPONENT,
-    "UID": NameOID.USER_ID,
-    # Custom
-    "SERIALNUMBER": NameOID.SERIAL_NUMBER,
-    "SN": NameOID.SURNAME,
-    "SURNAME": NameOID.SURNAME,
-    "GN": NameOID.GIVEN_NAME,
-    "GIVENNAME": NameOID.GIVEN_NAME,
-    "EMAIL": NameOID.EMAIL_ADDRESS,
-    "ORGANIZATIONIDENTIFIER": NameOID.ORGANIZATION_IDENTIFIER,
-}
+STR_TO_SUBJECT_FIELDS = frozendict(
+    {
+        # From rfc4514
+        "CN": NameOID.COMMON_NAME,
+        "L": NameOID.LOCALITY_NAME,
+        "ST": NameOID.STATE_OR_PROVINCE_NAME,
+        "O": NameOID.ORGANIZATION_NAME,
+        "OU": NameOID.ORGANIZATIONAL_UNIT_NAME,
+        "C": NameOID.COUNTRY_NAME,
+        "STREET": NameOID.STREET_ADDRESS,
+        "DC": NameOID.DOMAIN_COMPONENT,
+        "UID": NameOID.USER_ID,
+        # Custom
+        "SERIALNUMBER": NameOID.SERIAL_NUMBER,
+        "SN": NameOID.SURNAME,
+        "SURNAME": NameOID.SURNAME,
+        "GN": NameOID.GIVEN_NAME,
+        "GIVENNAME": NameOID.GIVEN_NAME,
+        "EMAIL": NameOID.EMAIL_ADDRESS,
+        "ORGANIZATIONIDENTIFIER": NameOID.ORGANIZATION_IDENTIFIER,
+    }
+)
 
-SUBJECT_FIELDS_TO_SEARCH_ATTRS = {
-    NameOID.COMMON_NAME: SearchAttribute.CN,
-    NameOID.EMAIL_ADDRESS: SearchAttribute.MAIL,
-    NameOID.ORGANIZATIONAL_UNIT_NAME: SearchAttribute.OU,
-    NameOID.ORGANIZATION_NAME: SearchAttribute.O,
-    NameOID.SERIAL_NUMBER: SearchAttribute.SN,
-    NameOID.SURNAME: SearchAttribute.SURNAME,
-    NameOID.GIVEN_NAME: SearchAttribute.GIVEN_NAME,
-    NameOID.ORGANIZATION_IDENTIFIER: SearchAttribute.ORGID,
-}
+SUBJECT_FIELDS_TO_SEARCH_ATTRS = frozendict(
+    {
+        NameOID.COMMON_NAME: SearchAttribute.CN,
+        NameOID.EMAIL_ADDRESS: SearchAttribute.MAIL,
+        NameOID.ORGANIZATIONAL_UNIT_NAME: SearchAttribute.OU,
+        NameOID.ORGANIZATION_NAME: SearchAttribute.O,
+        NameOID.SERIAL_NUMBER: SearchAttribute.SN,
+        NameOID.SURNAME: SearchAttribute.SURNAME,
+        NameOID.GIVEN_NAME: SearchAttribute.GIVEN_NAME,
+        NameOID.ORGANIZATION_IDENTIFIER: SearchAttribute.ORGID,
+    }
+)
 
-KEY_USAGES: list[tuple[str, str]] = [
+KEY_USAGES: tuple[tuple[str, str], ...] = (
     ("digital_signature", "Digital signature"),
     # Using Non-repudiation as it's the established name
     ("content_commitment", "Non-repudiation"),
@@ -111,21 +113,23 @@ KEY_USAGES: list[tuple[str, str]] = [
     ("key_agreement", "Key agreement"),
     ("key_cert_sign", "Certificate signing"),
     ("crl_sign", "CRL signing"),
-]
+)
 
-EXTENDED_KEY_USAGES = {
-    "0.4.0.2231.3.0": "TSL signing",
-    "2.5.29.37.0": "ANY",
-    "1.3.6.1.5.5.7.3.1": "Server authentication",
-    "1.3.6.1.5.5.7.3.2": "Client authentication",
-    "1.3.6.1.5.5.7.3.3": "Code signing",
-    "1.3.6.1.5.5.7.3.4": "Email protection",
-    "1.3.6.1.5.5.7.3.8": "Time stamping",
-    "1.3.6.1.5.5.7.3.9": "OCSP signing",
-    "1.3.6.1.4.1.311.10.3.4": "Microsoft Encrypted File System",
-    "1.3.6.1.4.1.311.10.3.12": "Microsoft Document Signing",
-    "1.3.6.1.4.1.311.20.2.2": "Microsoft Smart Card Logon",
-}
+EXTENDED_KEY_USAGES = frozendict(
+    {
+        "0.4.0.2231.3.0": "TSL signing",
+        "2.5.29.37.0": "ANY",
+        "1.3.6.1.5.5.7.3.1": "Server authentication",
+        "1.3.6.1.5.5.7.3.2": "Client authentication",
+        "1.3.6.1.5.5.7.3.3": "Code signing",
+        "1.3.6.1.5.5.7.3.4": "Email protection",
+        "1.3.6.1.5.5.7.3.8": "Time stamping",
+        "1.3.6.1.5.5.7.3.9": "OCSP signing",
+        "1.3.6.1.4.1.311.10.3.4": "Microsoft Encrypted File System",
+        "1.3.6.1.4.1.311.10.3.12": "Microsoft Document Signing",
+        "1.3.6.1.4.1.311.20.2.2": "Microsoft Smart Card Logon",
+    }
+)
 
 # Contains an dict with known Norwegian Qualified certificates
 #
@@ -135,7 +139,7 @@ EXTENDED_KEY_USAGES = {
 # and a string with an human friendly description
 
 # fmt: off
-KNOWN_CERT_TYPES: dict[tuple[str, str], tuple[CertType, str]] = {
+KNOWN_CERT_TYPES: frozendict[tuple[str, str], tuple[CertType, str]] = frozendict({
     ("CN=Buypass Class 3 Test4 CA 3,O=Buypass AS-983163327,C=NO", "2.16.578.1.26.1.0.3.2"):
     (CertType.ENTERPRISE, "Buypass TEST virksomhetssertifikat (softsertifikat)"),
 
@@ -383,6 +387,6 @@ KNOWN_CERT_TYPES: dict[tuple[str, str], tuple[CertType, str]] = {
     (CertType.PERSONAL, "Commfides TEST ansatt-sertifikat, mobil (SEID v2)"),
     ("CN=Commfides Natural Person - G3 - TEST,organizationIdentifier=NTRNO-988312495,O=Commfides Norge AS,C=NO", "2.16.578.1.29.912.510.1.0"):  # auth
     (CertType.PERSONAL, "Commfides TEST ansatt-sertifikat, mobil (SEID v2)"),
-}
+})
 
 # fmt: on

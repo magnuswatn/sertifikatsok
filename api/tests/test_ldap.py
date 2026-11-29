@@ -1,10 +1,10 @@
 from sertifikatsok.enums import CertificateAuthority, SearchAttribute
 from sertifikatsok.ldap import LdapFilter, LdapServer
 
-NORMAL_CA = LdapServer("", "", CertificateAuthority.BUYPASS, [])
+NORMAL_CA = LdapServer("", "", CertificateAuthority.BUYPASS, ())
 
 DOUBLE_TROUBLE_CA = LdapServer(
-    "", "", CertificateAuthority.BUYPASS, [], need_double_csn_search=True
+    "", "", CertificateAuthority.BUYPASS, (), need_double_csn_search=True
 )
 
 

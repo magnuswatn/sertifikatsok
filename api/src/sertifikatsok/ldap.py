@@ -14,7 +14,7 @@ class LdapServer:
     hostname: str
     base: str
     ca: CertificateAuthority
-    cert_types: list[CertType]
+    cert_types: tuple[CertType, ...]
     need_double_csn_search: bool = False
 
     def __str__(self) -> str:
@@ -115,125 +115,127 @@ class LdapFilter:
         return search_params
 
 
-LDAP_SERVERS = {
-    Environment.TEST: [
-        LdapServer(
-            "ldap.test4.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA 1",
-            CertificateAuthority.BUYPASS,
-            [CertType.PERSONAL, CertType.ENTERPRISE],
+LDAP_SERVERS = frozendict(
+    {
+        Environment.TEST: (
+            LdapServer(
+                "ldap.test4.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA 1",
+                CertificateAuthority.BUYPASS,
+                (CertType.PERSONAL, CertType.ENTERPRISE),
+            ),
+            LdapServer(
+                "ldap.test4.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA 3",
+                CertificateAuthority.BUYPASS,
+                (CertType.PERSONAL, CertType.ENTERPRISE),
+            ),
+            LdapServer(
+                "ldap.test4.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA G2 ST Business",
+                CertificateAuthority.BUYPASS,
+                (CertType.ENTERPRISE,),
+            ),
+            LdapServer(
+                "ldap.test4.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA G2 HT Business",
+                CertificateAuthority.BUYPASS,
+                (CertType.ENTERPRISE,),
+            ),
+            LdapServer(
+                "ldap.test4.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA G2 HT Person",
+                CertificateAuthority.BUYPASS,
+                (CertType.PERSONAL,),
+            ),
+            LdapServer(
+                "ldap.test.commfides.com",
+                "ou=Enterprise,dc=commfides,dc=com",
+                CertificateAuthority.COMMFIDES,
+                (CertType.ENTERPRISE,),
+                need_double_csn_search=True,
+            ),
+            LdapServer(
+                "ldap.test.commfides.com",
+                "ou=Person-High,dc=commfides,dc=com",
+                CertificateAuthority.COMMFIDES,
+                (CertType.PERSONAL,),
+                need_double_csn_search=True,
+            ),
+            LdapServer(
+                "ldap.test.commfides.com",
+                "ou=Legal-Person-G3,dc=commfides,dc=com",
+                CertificateAuthority.COMMFIDES,
+                (CertType.ENTERPRISE,),
+                need_double_csn_search=True,
+            ),
+            LdapServer(
+                "ldap.test.commfides.com",
+                "ou=Natural-Person-G3,dc=commfides,dc=com",
+                CertificateAuthority.COMMFIDES,
+                (CertType.PERSONAL,),
+                need_double_csn_search=True,
+            ),
         ),
-        LdapServer(
-            "ldap.test4.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA 3",
-            CertificateAuthority.BUYPASS,
-            [CertType.PERSONAL, CertType.ENTERPRISE],
+        Environment.PROD: (
+            LdapServer(
+                "ldap.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 CA 1",
+                CertificateAuthority.BUYPASS,
+                (CertType.PERSONAL, CertType.ENTERPRISE),
+            ),
+            LdapServer(
+                "ldap.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 CA 3",
+                CertificateAuthority.BUYPASS,
+                (CertType.PERSONAL, CertType.ENTERPRISE),
+            ),
+            LdapServer(
+                "ldap.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 CA G2 ST Business",
+                CertificateAuthority.BUYPASS,
+                (CertType.ENTERPRISE,),
+            ),
+            LdapServer(
+                "ldap.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 CA G2 HT Business",
+                CertificateAuthority.BUYPASS,
+                (CertType.ENTERPRISE,),
+            ),
+            LdapServer(
+                "ldap.buypass.no",
+                "dc=Buypass,dc=no,CN=Buypass Class 3 CA G2 HT Person",
+                CertificateAuthority.BUYPASS,
+                (CertType.PERSONAL,),
+            ),
+            LdapServer(
+                "ldap.commfides.com",
+                "ou=Enterprise,dc=commfides,dc=com",
+                CertificateAuthority.COMMFIDES,
+                (CertType.ENTERPRISE,),
+                need_double_csn_search=True,
+            ),
+            LdapServer(
+                "ldap.commfides.com",
+                "ou=Person-High,dc=commfides,dc=com",
+                CertificateAuthority.COMMFIDES,
+                (CertType.PERSONAL,),
+                need_double_csn_search=True,
+            ),
+            LdapServer(
+                "ldap.commfides.com",
+                "ou=Legal-Person-G3,dc=commfides,dc=com",
+                CertificateAuthority.COMMFIDES,
+                (CertType.ENTERPRISE,),
+                need_double_csn_search=True,
+            ),
+            LdapServer(
+                "ldap.commfides.com",
+                "ou=Natural-Person-G3,dc=commfides,dc=com",
+                CertificateAuthority.COMMFIDES,
+                (CertType.PERSONAL,),
+                need_double_csn_search=True,
+            ),
         ),
-        LdapServer(
-            "ldap.test4.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA G2 ST Business",
-            CertificateAuthority.BUYPASS,
-            [CertType.ENTERPRISE],
-        ),
-        LdapServer(
-            "ldap.test4.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA G2 HT Business",
-            CertificateAuthority.BUYPASS,
-            [CertType.ENTERPRISE],
-        ),
-        LdapServer(
-            "ldap.test4.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 Test4 CA G2 HT Person",
-            CertificateAuthority.BUYPASS,
-            [CertType.PERSONAL],
-        ),
-        LdapServer(
-            "ldap.test.commfides.com",
-            "ou=Enterprise,dc=commfides,dc=com",
-            CertificateAuthority.COMMFIDES,
-            [CertType.ENTERPRISE],
-            need_double_csn_search=True,
-        ),
-        LdapServer(
-            "ldap.test.commfides.com",
-            "ou=Person-High,dc=commfides,dc=com",
-            CertificateAuthority.COMMFIDES,
-            [CertType.PERSONAL],
-            need_double_csn_search=True,
-        ),
-        LdapServer(
-            "ldap.test.commfides.com",
-            "ou=Legal-Person-G3,dc=commfides,dc=com",
-            CertificateAuthority.COMMFIDES,
-            [CertType.ENTERPRISE],
-            need_double_csn_search=True,
-        ),
-        LdapServer(
-            "ldap.test.commfides.com",
-            "ou=Natural-Person-G3,dc=commfides,dc=com",
-            CertificateAuthority.COMMFIDES,
-            [CertType.PERSONAL],
-            need_double_csn_search=True,
-        ),
-    ],
-    Environment.PROD: [
-        LdapServer(
-            "ldap.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 CA 1",
-            CertificateAuthority.BUYPASS,
-            [CertType.PERSONAL, CertType.ENTERPRISE],
-        ),
-        LdapServer(
-            "ldap.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 CA 3",
-            CertificateAuthority.BUYPASS,
-            [CertType.PERSONAL, CertType.ENTERPRISE],
-        ),
-        LdapServer(
-            "ldap.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 CA G2 ST Business",
-            CertificateAuthority.BUYPASS,
-            [CertType.ENTERPRISE],
-        ),
-        LdapServer(
-            "ldap.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 CA G2 HT Business",
-            CertificateAuthority.BUYPASS,
-            [CertType.ENTERPRISE],
-        ),
-        LdapServer(
-            "ldap.buypass.no",
-            "dc=Buypass,dc=no,CN=Buypass Class 3 CA G2 HT Person",
-            CertificateAuthority.BUYPASS,
-            [CertType.PERSONAL],
-        ),
-        LdapServer(
-            "ldap.commfides.com",
-            "ou=Enterprise,dc=commfides,dc=com",
-            CertificateAuthority.COMMFIDES,
-            [CertType.ENTERPRISE],
-            need_double_csn_search=True,
-        ),
-        LdapServer(
-            "ldap.commfides.com",
-            "ou=Person-High,dc=commfides,dc=com",
-            CertificateAuthority.COMMFIDES,
-            [CertType.PERSONAL],
-            need_double_csn_search=True,
-        ),
-        LdapServer(
-            "ldap.commfides.com",
-            "ou=Legal-Person-G3,dc=commfides,dc=com",
-            CertificateAuthority.COMMFIDES,
-            [CertType.ENTERPRISE],
-            need_double_csn_search=True,
-        ),
-        LdapServer(
-            "ldap.commfides.com",
-            "ou=Natural-Person-G3,dc=commfides,dc=com",
-            CertificateAuthority.COMMFIDES,
-            [CertType.PERSONAL],
-            need_double_csn_search=True,
-        ),
-    ],
-}
+    }
+)
