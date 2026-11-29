@@ -304,7 +304,7 @@ class LDAPServerFactory(ServerFactory):
 
             ca_root.addChild(rdn=rdn, attributes=cert_ldap_attrs)
 
-    def buildProtocol(self, addr: IAddress) -> BaseLDAPServer:  # ty: ignore[invalid-method-override]
+    def buildProtocol(self, addr: IAddress) -> BaseLDAPServer:  # ty: ignore[incompatible-method-override]
         proto = self.protocol()  # type: ignore
         proto.debug = self.debug  # type: ignore
         proto.factory = self
