@@ -969,7 +969,7 @@ class CertificateId:
 
 @frozen
 class OcspResponders:
-    responders: dict[CertificateId, OcspResponder]
+    responders: frozendict[CertificateId, OcspResponder]
 
     @classmethod
     def create(cls, ocsp_responders: list[OcspResponder]) -> Self:
@@ -978,7 +978,7 @@ class OcspResponders:
             cert_ids = cls.get_cert_ids(ocsp_responder.ca_cert)
             for cert_id in cert_ids:
                 responders_mapping[cert_id] = ocsp_responder
-        return cls(responders_mapping)
+        return cls(frozendict(responders_mapping))
 
     @staticmethod
     def get_cert_ids(issuer: Certificate) -> list[CertificateId]:

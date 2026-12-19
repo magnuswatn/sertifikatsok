@@ -92,7 +92,9 @@ class RequestCrlRetrieverProto(Protocol):
 
 
 class CrlDownloader:
-    HEADERS: ClassVar[dict[str, str]] = {"user-agent": "sertifikatsok.no"}
+    HEADERS: ClassVar[frozendict[str, str]] = frozendict(
+        {"user-agent": "sertifikatsok.no"}
+    )
 
     def __init__(self, httpx_client: AsyncClient) -> None:
         self.httpx_client = httpx_client
@@ -333,7 +335,7 @@ class RequestCrlRetriever:
 
 @frozen
 class CertRetriever:
-    certs: dict[x509.Name, x509.Certificate]
+    certs: frozendict[x509.Name, x509.Certificate]
 
     @classmethod
     def create(cls, certs_dir: Path, env: Environment) -> CertRetriever:
@@ -363,7 +365,7 @@ class CertRetriever:
     @classmethod
     def _load_all_certs(
         cls, certs_dir: Path, env: Environment
-    ) -> dict[x509.Name, x509.Certificate]:
+    ) -> frozendict[x509.Name, x509.Certificate]:
         certs: dict[x509.Name, x509.Certificate] = {}
         for path in Path(certs_dir, env.value).iterdir():
             if path.is_file() and path.suffix in (".crt", ".pem"):
@@ -376,16 +378,20 @@ class CertRetriever:
         logger.info(
             "Loaded %d trusted certificates from file for env %s", len(certs), env
         )
-        return certs
+        return frozendict(certs)
 
 
 @frozen
 class CertRetrievers:
-    cert_retrievers: dict[Environment, CertRetriever]
+    cert_retrievers: frozendict[Environment, CertRetriever]
 
     @classmethod
     def create(cls, certs_dir: Path) -> Self:
-        return cls({env: CertRetriever.create(certs_dir, env) for env in Environment})
+        return cls(
+            frozendict(
+                {env: CertRetriever.create(certs_dir, env) for env in Environment}
+            )
+        )
 
     def get_for_env(self, env: Environment) -> CertRetriever:
         return self.cert_retrievers[env]

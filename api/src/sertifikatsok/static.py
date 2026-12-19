@@ -30,7 +30,7 @@ class StaticResource:
 
 @frozen
 class StaticResourceHandler:
-    path_to_resource: dict[str, StaticResource]
+    path_to_resource: frozendict[str, StaticResource]
 
     @classmethod
     def create(cls, dist: Path | None = None) -> Self:
@@ -52,7 +52,7 @@ class StaticResourceHandler:
                     path, NORMAL_CACHE_CONTROL
                 )
 
-        return cls(path_to_resource)
+        return cls(frozendict(path_to_resource))
 
     @classmethod
     def add_folder(
