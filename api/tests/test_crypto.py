@@ -247,7 +247,7 @@ class TestRequestCrlRetriever:
 class TestCertValidator:
     async def test_non_trusted_cert(self, ee_cert: MaybeInvalidCertificate) -> None:
         cert_validator = CertValidator(
-            CertRetriever({}),  # no trusted certs
+            CertRetriever(frozendict({})),  # no trusted certs
             DummyRequestCrlRetriever({}),
         )
         cert_status, revocation_date = await cert_validator.validate_cert(ee_cert)
@@ -259,7 +259,7 @@ class TestCertValidator:
         ca2 = CertificateAuthority.create("sertifikatsok.no CA")
 
         cert_validator = CertValidator(
-            CertRetriever({ca2.cert.subject: ca2.cert}),
+            CertRetriever(frozendict({ca2.cert.subject: ca2.cert})),
             DummyRequestCrlRetriever({}),
         )
         cert_status, revocation_date = await cert_validator.validate_cert(ee_cert)
@@ -274,7 +274,7 @@ class TestCertValidator:
 
         cert_validator = CertValidator(
             # wrong mapping
-            CertRetriever({ca.cert.subject: ca2.cert}),
+            CertRetriever(frozendict({ca.cert.subject: ca2.cert})),
             DummyRequestCrlRetriever({}),
         )
         cert_status, revocation_date = await cert_validator.validate_cert(ee_cert)
@@ -283,7 +283,7 @@ class TestCertValidator:
 
     async def test_expired(self, ca: CertificateAuthority) -> None:
         cert_validator = CertValidator(
-            CertRetriever({ca.cert.subject: ca.cert}),
+            CertRetriever(frozendict({ca.cert.subject: ca.cert})),
             DummyRequestCrlRetriever({}),
         )
         ee_cert = ca.generate_ee_cert("sertifikatsok.no", expired=True)
@@ -295,7 +295,7 @@ class TestCertValidator:
         self, ca: CertificateAuthority, ee_cert: MaybeInvalidCertificate
     ) -> None:
         cert_validator = CertValidator(
-            CertRetriever({ca.cert.subject: ca.cert}),
+            CertRetriever(frozendict({ca.cert.subject: ca.cert})),
             DummyRequestCrlRetriever({}, ["ERR-003"]),  # crl not available
         )
         cert_status, revocation_date = await cert_validator.validate_cert(ee_cert)
@@ -309,7 +309,7 @@ class TestCertValidator:
         crl = ca.generate_crl([ee_cert.cert])
 
         cert_validator = CertValidator(
-            CertRetriever({ca.cert.subject: ca.cert}),
+            CertRetriever(frozendict({ca.cert.subject: ca.cert})),
             DummyRequestCrlRetriever(
                 {"http://crl.watn.no/sertifikatsok.no+CA.crl": crl}
             ),
@@ -325,7 +325,7 @@ class TestCertValidator:
         crl = ca.generate_crl([])
 
         cert_validator = CertValidator(
-            CertRetriever({ca.cert.subject: ca.cert}),
+            CertRetriever(frozendict({ca.cert.subject: ca.cert})),
             DummyRequestCrlRetriever(
                 {"http://crl.watn.no/sertifikatsok.no+CA.crl": crl}
             ),
@@ -370,7 +370,7 @@ class TestCertValidator:
                 raise SertifikatSokError("Should not get called")
 
         cert_validator = CertValidator(
-            CertRetriever({ca.cert.subject: ca.cert}),
+            CertRetriever(frozendict({ca.cert.subject: ca.cert})),
             ExceptionRequestCrlRetriever(),
         )
 

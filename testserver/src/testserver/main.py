@@ -30,7 +30,9 @@ class TestServerResource(resource.Resource):
         self, crls: dict[URL, bytes], ocsp_responders: dict[URL, OcspResponders]
     ) -> None:
         self.crls: frozendict[URL, bytes] = frozendict(crls)
-        self.ocsp_responders: frozendict[URL, OcspResponders] = frozendict(ocsp_responders)
+        self.ocsp_responders: frozendict[URL, OcspResponders] = frozendict(
+            ocsp_responders
+        )
         super().__init__()
 
     @classmethod
