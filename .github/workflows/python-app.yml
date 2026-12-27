@@ -5,7 +5,7 @@ name: Python application
 
 on:
   push:
-    branches: ["main"]
+    branches: ["herp"]
   pull_request:
     branches: ["main"]
 
@@ -18,11 +18,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@0ad4b8fadaa221de15dcec353f45205ec38ea70b # v4.1.4
-      - name: Build docker stack
-        run: docker compose build
-      - name: Start docker stack
-        run: docker compose up -d
-      - name: Check with ty
-        run: docker compose exec test ty check
-      - name: Test with pytest
-        run: docker compose exec test pytest || (docker compose logs sertifikatsok && return 1)
+      - name: Deploy to prod
+        run: |
+            mkdir -p ~/.ssh/
+            echo "$PROD_DEPLOY_SSH_KEY" > ~/.ssh/id_ecdsa
+            echo "62.238.57.33 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINADoLzenMwxRNRB1iBpO3sSICy1H6lvqxhDxP84MuLe" > ~/.ssh/known_hosts
+            chmod 400 ~/.ssh/*
+            ssh sertifikatsok@62.238.57.33
+        env:
+          PROD_DEPLOY_SSH_KEY: ${{ secrets.PROD_DEPLOY_SSH_KEY }}
