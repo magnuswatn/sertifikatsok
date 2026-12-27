@@ -26,3 +26,12 @@ jobs:
         run: docker compose exec test ty check
       - name: Test with pytest
         run: docker compose exec test pytest || (docker compose logs sertifikatsok && return 1)
+      - name: Deploy to prod
+        run: |
+            mkdir -p ~/.ssh/
+            umask 0377
+            echo "$PROD_DEPLOY_SSH_KEY" > ~/.ssh/id_ecdsa
+            echo "sertifikatsok.no ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBIax+OLZD0Em2LspB/SoyS8tzWWzVbvW22vj29nKBNf5nH3P8z3wQLnzJeGZt5SHB7mcKkadfSDPru0y/VaJoaj+v6YI6VqV3RhTgyCusS5WXNmV5+l+p/5AtI4KlR0fDQ==" > ~/.ssh/known_hosts
+            ssh sertifikatsok@sertifikatsok.no
+        env:
+          PROD_DEPLOY_SSH_KEY: ${{ secrets.PROD_DEPLOY_SSH_KEY }}
