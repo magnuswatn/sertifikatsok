@@ -342,7 +342,7 @@ def validate_ocsp_resp_against_request(
             )
 
 
-@performance_log(id_param=0)
+@performance_log(id_param=1)
 async def do_ocsp_call(
     httpx_client: httpx2.AsyncClient, url: str, req: bytes
 ) -> httpx2.Response:
