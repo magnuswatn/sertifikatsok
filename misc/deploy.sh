@@ -1,45 +1,29 @@
 #!/bin/bash
 set -Eeuo pipefail
 
-DIR="$( cd "$( dirname "$0" )" && pwd )"
-BIN_DIR="$(readlink -f "$DIR/../../")"
-CRL_DIR="$(readlink -f "$DIR/../api/crls")"
-DB_DIR="$(readlink -f "$DIR/../api/database")"
+SCRIPT_DIR="$( cd "$( dirname "$0" )" && pwd )"
+REPO_DIR="$(readlink -f "$SCRIPT_DIR/../")"
+APP_DIR="$(readlink -f "$SCRIPT_DIR/../../")"
 
-CONTAINER_NAME="sertifikatsok-api"
-CONTAINER_BACKUP_NAME="sertifikatsok-api-bak"
-
-cd "$DIR/../api"
+cd "$REPO_DIR"
+git pull
 
 head="$(git rev-parse --short HEAD)"
-last_deploy="$(cat "${BIN_DIR}/last_deploy")"
+last_deploy="$(cat "${APP_DIR}/last_deploy")"
 
 if [[ $head == "$last_deploy" ]]; then
   # No changes since last deploy. Early exit.
+  echo "No changes since last deploy."
   exit 0
 fi
 
-container_tag="sertifikatsok-api-${head}"
+container_tag="sertifikatsok"
 
-docker build \
+podman build \
   --build-arg SERTIFIKATSOK_VERSION="${head}" \
   -t "${container_tag}" \
-  "${DIR}/.."
+  "$REPO_DIR"
 
-docker rm "${CONTAINER_BACKUP_NAME}" || true
-docker stop "${CONTAINER_NAME}" || true
-docker rename "${CONTAINER_NAME}" "${CONTAINER_BACKUP_NAME}" || true
-docker run -d \
-  --restart always \
-  -v "${CRL_DIR}:/var/crls" \
-  -v "${DB_DIR}:/var/database" \
-  -v "/var/log/caddy/:/logs" \
-  -p 127.0.0.1:7001:7001 \
-  --env 'APP_LOG_FILES=/logs/sertifikatsok_{}.log' \
-  --env 'APP_CRLS_DIR=/var/crls' \
-  --env 'APP_DB_FILE=/var/database/database.db' \
-  --name "${CONTAINER_NAME}" \
-  "${container_tag}" \
-  --port 7001 --host 0.0.0.0
+systemctl --user restart sertifikatsok
 
-echo "$head" > "${BIN_DIR}/last_deploy"
+echo "$head" > "${APP_DIR}/last_deploy"
